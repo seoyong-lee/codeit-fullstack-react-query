@@ -9,15 +9,13 @@ import { deleteTodo, fetchTodos, toggleTodoStatus } from "@/lib/services/todos";
 export default function TodoList() {
   const [currentPage, setCurrentPage] = useState(1);
 
-  // TODO(수업 실습 #6): 쿼리 키에 currentPage를 넣고,
-  // queryFn에서 fetchTodos에 page를 넘깁니다
   const {
-    data: todos,
+    data: todosData,
     isPending,
     error,
   } = useQuery({
-    queryKey: ["todos"],
-    queryFn: fetchTodos,
+    queryKey: ["todos", "page", currentPage],
+    queryFn: () => fetchTodos({ page: currentPage }),
     meta: {
       name: "todos 홈",
     },
@@ -57,9 +55,7 @@ export default function TodoList() {
       </div>
     );
 
-  // TODO(수업 실습 #6): fetchTodos가 객체를 돌려주면 위 data의 별칭을 todosData로 바꾸고
-  // 아래 주석을 풉니다
-  // const { todos, totalPages } = todosData;
+  const { todos, totalPages } = todosData;
 
   return (
     <div>
@@ -77,12 +73,11 @@ export default function TodoList() {
           ))
         )}
       </div>
-      {/* TODO(수업 실습 #6): 주석을 풀어 페이지 버튼을 연결합니다 */}
-      {/* <Pagination
+      <Pagination
         currentPage={currentPage}
         totalPages={totalPages}
         onPageChange={handlePageChange}
-      /> */}
+      />
     </div>
   );
 }

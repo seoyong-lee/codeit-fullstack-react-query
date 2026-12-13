@@ -37,6 +37,22 @@ export default function Header() {
                 enabled 테스트
               </Link>
             </li>
+            <li>
+              <Link
+                href="/load-more"
+                className={`px-3 py-2 rounded hover:bg-blue-600 ${isActive("/load-more")}`}
+              >
+                더 불러오기
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/infinite-scroll"
+                className={`px-3 py-2 rounded hover:bg-blue-600 ${isActive("/infinite-scroll")}`}
+              >
+                무한 스크롤
+              </Link>
+            </li>
           </ul>
         </nav>
       </div>
