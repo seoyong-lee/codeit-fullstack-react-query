@@ -1,35 +1,42 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import TodoList from "./_components/TodoList";
-
-const initialTodos = [
-  {
-    id: 1,
-    title: "할 일 1",
-    completed: false,
-  },
-  {
-    id: 2,
-    title: "할 일 2",
-    completed: true,
-  },
-  {
-    id: 3,
-    title: "할 일 3",
-    completed: false,
-  },
-];
+import { fetchTodos } from "@/lib/services/todos";
 
 export default function Home() {
-  const [todos, setTodos] = useState(initialTodos);
+  const [todos, setTodos] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
 
-  const loadTodos = async () => {
-    // TODO(수업 실습 #1): 할 일 목록을 서버에서 가져옵니다
-    // - initialTodos를 지우고 초기값을 빈 배열 []로 바꿉니다
-    // - useEffect의 콜백 함수 안에서 사용합니다
-    // - fetchTodos 함수를 호출합니다
-  };
+  useEffect(() => {
+    const loadTodos = async () => {
+      try {
+        const data = await fetchTodos();
+        setTodos(data);
+      } catch (err) {
+        setError(err);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    loadTodos();
+  }, []);
+
+  if (isLoading) {
+    return (
+      <div className="container mx-auto px-4 py-8 text-center">로딩 중...</div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="container mx-auto px-4 py-8 text-center text-red-500">
+        {error.message}
+      </div>
+    );
+  }
 
   return (
     <div className="container mx-auto px-4 py-8">
