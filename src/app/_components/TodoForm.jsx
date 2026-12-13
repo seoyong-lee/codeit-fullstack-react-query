@@ -1,22 +1,32 @@
 "use client";
 
 import { useState } from "react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { addTodo } from "@/lib/services/todos";
 
 export default function TodoForm() {
   const [title, setTitle] = useState("");
+  const queryClient = useQueryClient();
 
-  const handleSubmit = async (e) => {
+  const { mutate: mutateAddTodo, isPending: isAdding } = useMutation({
+    mutationFn: addTodo,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["todos"] });
+    },
+    onError: (error) => {
+      console.error("할 일 추가 중 오류 발생:", error);
+      alert("할 일을 추가하는데 실패했습니다.");
+    },
+    onSettled: () => {
+      setTitle("");
+    },
+  });
+
+  const handleSubmit = (e) => {
     e.preventDefault();
     if (!title.trim()) return;
 
-    try {
-      await addTodo(title);
-      // TODO(수업 실습 #5): 할 일을 추가한 뒤 목록을 다시 불러와야 화면에 보입니다
-      setTitle("");
-    } catch (err) {
-      console.error("할 일 추가 중 오류 발생:", err);
-    }
+    mutateAddTodo(title);
   };
 
   return (
@@ -30,7 +40,7 @@ export default function TodoForm() {
           className="flex-grow p-2 border"
         />
         <button type="submit" className="px-4 py-2 bg-blue-500 text-white">
-          추가
+          {isAdding ? "추가중..." : "추가"}
         </button>
       </div>
     </form>

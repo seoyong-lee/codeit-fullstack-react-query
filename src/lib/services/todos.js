@@ -10,6 +10,15 @@ export const fetchTodos = async () => {
   return await response.json();
 };
 
+// 할 일 전체 목록 조회 (완료 목록 · enabled 테스트 페이지에서 사용)
+export const fetchAllTodos = async () => {
+  const response = await fetch(API_URL);
+  if (!response.ok) {
+    throw new Error("서버에서 데이터를 가져오는데 실패했습니다.");
+  }
+  return await response.json();
+};
+
 // 할 일 상세 조회
 export const fetchTodo = async (id) => {
   const response = await fetch(`${API_URL}/${id}`);
@@ -53,7 +62,7 @@ export const deleteTodo = async (id) => {
 };
 
 // 할 일 완료 상태 토글
-export const toggleTodoStatus = async (id, currentCompleted) => {
+export const toggleTodoStatus = async ({ id, currentCompleted }) => {
   const response = await fetch(`${API_URL}/${id}`, {
     method: "PATCH",
     headers: {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { fetchTodos } from "@/lib/services/todos";
+import { fetchAllTodos } from "@/lib/services/todos";
 import TodoItem from "@/app/_components/TodoItem";
 
 export default function CompletedPage() {
@@ -11,7 +11,7 @@ export default function CompletedPage() {
     error,
   } = useQuery({
     queryKey: ["todos"],
-    queryFn: fetchTodos,
+    queryFn: fetchAllTodos,
     select: (todos) => todos.filter((todo) => todo.completed),
     meta: {
       name: "todos 완료목록",

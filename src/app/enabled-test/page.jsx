@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { fetchTodos } from "@/lib/services/todos";
+import { fetchAllTodos } from "@/lib/services/todos";
 import TodoItem from "@/app/_components/TodoItem";
 
 export default function EnabledTestPage() {
@@ -15,7 +15,7 @@ export default function EnabledTestPage() {
     isFetching,
   } = useQuery({
     queryKey: ["todos", "enabled-test"],
-    queryFn: fetchTodos,
+    queryFn: fetchAllTodos,
     enabled: isEnabled, // 토글 상태에 따라 쿼리를 켜고 끕니다
   });
 
