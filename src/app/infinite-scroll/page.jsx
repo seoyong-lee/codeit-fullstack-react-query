@@ -22,8 +22,9 @@ export default function InfiniteScrollPage() {
 
   // inView가 바뀔 때마다 실행됩니다
   useEffect(() => {
-    // TODO(수업 실습 #7): 관찰 대상이 화면에 보이고(inView), 다음 페이지가 있고,
-    // 다음 페이지를 불러오는 중이 아닐 때만 다음 페이지를 불러옵니다
+    if (inView && hasNextPage && !isFetchingNextPage) {
+      fetchNextPage();
+    }
   }, [inView, fetchNextPage, hasNextPage, isFetchingNextPage]);
 
   return (

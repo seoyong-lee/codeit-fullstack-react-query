@@ -4,7 +4,12 @@ import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import TodoItem from "@/app/_components/TodoItem";
 import Pagination from "@/components/Pagination";
-import { deleteTodo, fetchTodos, toggleTodoStatus } from "@/lib/services/todos";
+import {
+  deleteTodo,
+  fetchTodos,
+  toggleTodoStatus,
+  toggleTodoLike,
+} from "@/lib/services/todos";
 
 export default function TodoList() {
   const [currentPage, setCurrentPage] = useState(1);
@@ -34,6 +39,16 @@ export default function TodoList() {
   // 삭제 (제공 코드)
   const deleteMutation = useMutation({
     mutationFn: deleteTodo,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["todos"] });
+    },
+  });
+
+  // 좋아요 (제공 코드)
+  // TODO(수업 실습 #8): 서버 응답을 기다리지 않고 화면을 먼저 바꾸도록
+  // onMutate · onError · onSettled로 낙관적 업데이트를 적용합니다
+  const toggleLikeMutation = useMutation({
+    mutationFn: toggleTodoLike,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["todos"] });
     },
@@ -69,6 +84,7 @@ export default function TodoList() {
               todo={todo}
               onToggle={toggleMutation.mutate}
               onDelete={deleteMutation.mutate}
+              onLikeToggle={toggleLikeMutation.mutate}
             />
           ))
         )}

@@ -1,6 +1,11 @@
 import Link from "next/link";
 
-export default function TodoItem({ todo, onToggle = null, onDelete = null }) {
+export default function TodoItem({
+  todo,
+  onToggle = null,
+  onDelete = null,
+  onLikeToggle = null,
+}) {
   return (
     <div className="flex items-center justify-between p-4 border-b">
       <div className="flex items-center gap-2">
@@ -21,6 +26,18 @@ export default function TodoItem({ todo, onToggle = null, onDelete = null }) {
         </span>
       </div>
       <div className="flex items-center gap-2">
+        {onLikeToggle && (
+          <button
+            onClick={() =>
+              onLikeToggle({ id: todo.id, currentLiked: todo.liked })
+            }
+            className={`px-2 py-1 ${
+              todo.liked ? "bg-red-500" : "bg-gray-300"
+            } text-white rounded cursor-pointer`}
+          >
+            {todo.liked ? "♥" : "♡"}
+          </button>
+        )}
         <Link
           href={`/${todo.id}`}
           className="px-2 py-1 bg-blue-500 text-white rounded"

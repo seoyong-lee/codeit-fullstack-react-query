@@ -1,5 +1,16 @@
-// TODO(수업 실습 #7): 더 불러오기 페이지의 useInfiniteQuery 부분을
-// 이 커스텀 훅으로 옮기고, 그 결과를 반환합니다
+import { useInfiniteQuery } from "@tanstack/react-query";
+import { fetchInfiniteTodos } from "@/lib/services/todos";
+
 export default function useInfiniteTodos() {
-  return {};
+  return useInfiniteQuery({
+    queryKey: ["todos", "infinite"],
+    queryFn: fetchInfiniteTodos,
+    initialPageParam: 1,
+    getNextPageParam: (lastPage, allPages, lastPageParam) => {
+      const nextPage = lastPageParam + 1;
+      return nextPage <= lastPage.totalPages ? nextPage : undefined;
+    },
+    // 여러 페이지의 todos를 배열 하나로 합칩니다
+    select: (data) => data.pages.flatMap((page) => page.todos),
+  });
 }

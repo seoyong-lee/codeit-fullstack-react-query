@@ -1,7 +1,6 @@
 "use client";
 
-import { useInfiniteQuery } from "@tanstack/react-query";
-import { fetchInfiniteTodos } from "@/lib/services/todos";
+import useInfiniteTodos from "@/hooks/useInfiniteTodos";
 import TodoItem from "@/app/_components/TodoItem";
 import TodoForm from "@/app/_components/TodoForm";
 
@@ -13,17 +12,7 @@ export default function LoadMorePage() {
     isFetchingNextPage,
     status,
     error,
-  } = useInfiniteQuery({
-    queryKey: ["todos", "infinite"],
-    queryFn: fetchInfiniteTodos,
-    getNextPageParam: (lastPage) => (lastPage, allPages, lastPageParam) => {
-      const nextPage = lastPageParam + 1;
-      return nextPage <= lastPage.totalPages ? nextPage : undefined;
-    },
-    initialPageParam: 1,
-  });
-
-  console.log("allTodos:", allTodos);
+  } = useInfiniteTodos();
 
   return (
     <div className="container mx-auto px-4 py-8">
