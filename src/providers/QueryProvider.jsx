@@ -9,8 +9,15 @@ import {
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 
 function makeQueryClient() {
-  // TODO(수업 실습 #4): 쿼리에서 에러가 나면 alert로 알려 주는 onError를 넣습니다
-  const queryCache = new QueryCache();
+  const queryCache = new QueryCache({
+    onError: (error, query) => {
+      alert(
+        `오류 발생: ${query.meta?.name || "알 수 없는 쿼리"} - ${
+          error.message
+        }`,
+      );
+    },
+  });
 
   return new QueryClient({
     queryCache,

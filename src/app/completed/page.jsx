@@ -12,7 +12,10 @@ export default function CompletedPage() {
   } = useQuery({
     queryKey: ["todos"],
     queryFn: fetchTodos,
-    // TODO(수업 실습 #4): select로 완료된 할 일만 남깁니다
+    select: (todos) => todos.filter((todo) => todo.completed),
+    meta: {
+      name: "todos 완료목록",
+    },
   });
 
   if (isPending)
