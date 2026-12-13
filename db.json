@@ -1,0 +1,54 @@
+{
+  "todos": [
+    {
+      "id": 1,
+      "title": "json-server 데이터1",
+      "completed": false
+    },
+    {
+      "id": 2,
+      "title": "json-server 데이터2",
+      "completed": true
+    },
+    {
+      "id": 3,
+      "title": "json-server 데이터3",
+      "completed": true
+    },
+    {
+      "id": 4,
+      "title": "리액트 기초 학습하기",
+      "completed": true
+    },
+    {
+      "id": 5,
+      "title": "Next.js 프로젝트 시작하기",
+      "completed": false
+    },
+    {
+      "id": 6,
+      "title": "Tailwind CSS 공부하기",
+      "completed": true
+    },
+    {
+      "id": 7,
+      "title": "React Query 문서 읽기",
+      "completed": false
+    },
+    {
+      "id": 8,
+      "title": "TypeScript 타입 연습하기",
+      "completed": true
+    },
+    {
+      "id": 9,
+      "title": "Redux 상태 관리 배우기",
+      "completed": false
+    },
+    {
+      "id": 10,
+      "title": "프로젝트 기획서 작성하기",
+      "completed": true
+    }
+  ]
+}
