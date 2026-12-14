@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  isServer,
+  environmentManager,
   QueryCache,
   QueryClient,
   QueryClientProvider,
@@ -26,7 +26,7 @@ function makeQueryClient() {
 let browserQueryClient = undefined;
 
 function getQueryClient() {
-  if (isServer) {
+  if (environmentManager.isServer()) {
     // 서버에서는 요청마다 새 QueryClient를 만듭니다
     return makeQueryClient();
   }
