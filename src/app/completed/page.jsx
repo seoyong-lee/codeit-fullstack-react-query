@@ -14,7 +14,7 @@ export default function CompletedPage() {
     queryFn: fetchTodos,
     select: (todos) => todos.filter((todo) => todo.completed),
     meta: {
-      name: "todos 완료목록",
+      name: "todos 완료 목록",
     },
   });
 
