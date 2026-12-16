@@ -20,16 +20,19 @@ npm run dev    # 다른 터미널에서 (http://localhost:3000)
 | `1-useEffect` | #1 useState · useEffect로 서버 상태 다루기 |
 | `2-useQuery` | #2 useQuery 적용하기 |
 | `3-caching` | #3 캐시 시간 설정하기 |
-| `4-options` | #4 옵션 써 보기 (select · enabled · 에러 처리) |
-| `5-useMutation` | #5 useMutation 적용하기 |
+| `4-options` | #4 쿼리 옵션 활용하기 (select · enabled · 에러 처리) |
+| `5-useMutation` | #5 할 일 추가하기 (useMutation) |
 | `6-pagination` | #6 페이지네이션 적용하기 |
 | `7-infinite` | #7 더 불러오기와 무한 스크롤 |
 | `8-optimistic` | #8 옵티미스틱 업데이트로 좋아요 만들기 |
 
-다른 브랜치로 옮길 때는 아래처럼 합니다. 작업 중인 변경 사항은 사라집니다.
+다음 실습으로 넘어갈 때는 지금 작업을 커밋한 뒤 실습용 브랜치를 새로 만듭니다. 앞에서 한 작업은 원래 브랜치에 그대로 남습니다.
 
 ```shell
-git checkout -b 3-caching
-git reset --hard origin/3-caching
+git add -A && git commit -m "내 작업"
+git fetch origin
+git switch -c practice/4-options origin/4-options
 npm install
 ```
+
+이미 만든 실습 브랜치로 돌아갈 때는 `git switch practice/4-options`를 실행합니다.
