@@ -20,7 +20,7 @@ export default function TodoDetailPage() {
         setTodo(data);
       } catch (err) {
         console.error("할 일 상세 정보를 가져오는 중 오류 발생:", err);
-        setError("할 일 상세 정보를 가져오는데 실패했습니다.");
+        setError("할 일 상세 정보를 가져오는 데 실패했습니다.");
       } finally {
         setIsLoading(false);
       }
