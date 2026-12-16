@@ -15,6 +15,7 @@ export default function InfiniteScrollPage() {
     data: allTodos = [],
     fetchNextPage,
     hasNextPage,
+    isFetching,
     isFetchingNextPage,
     status,
     error,
@@ -23,8 +24,8 @@ export default function InfiniteScrollPage() {
   // inView가 바뀔 때마다 실행됩니다
   useEffect(() => {
     // TODO(수업 실습 #7): 관찰 대상이 화면에 보이고(inView), 다음 페이지가 있고,
-    // 다음 페이지를 불러오는 중이 아닐 때만 다음 페이지를 불러옵니다
-  }, [inView, fetchNextPage, hasNextPage, isFetchingNextPage]);
+    // 진행 중인 요청이 없을 때만(isFetching) 다음 페이지를 불러옵니다
+  }, [inView, fetchNextPage, hasNextPage, isFetching]);
 
   return (
     <div className="container mx-auto px-4 py-8">

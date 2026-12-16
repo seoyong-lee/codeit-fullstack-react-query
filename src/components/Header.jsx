@@ -26,7 +26,7 @@ export default function Header() {
                 href="/completed"
                 className={`px-3 py-2 rounded hover:bg-blue-600 ${isActive("/completed")}`}
               >
-                완료목록
+                완료 목록
               </Link>
             </li>
             <li>
