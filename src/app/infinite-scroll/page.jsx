@@ -15,6 +15,7 @@ export default function InfiniteScrollPage() {
     data: allTodos = [],
     fetchNextPage,
     hasNextPage,
+    isFetching,
     isFetchingNextPage,
     status,
     error,
@@ -22,10 +23,10 @@ export default function InfiniteScrollPage() {
 
   // inView가 바뀔 때마다 실행됩니다
   useEffect(() => {
-    if (inView && hasNextPage && !isFetchingNextPage) {
+    if (inView && hasNextPage && !isFetching) {
       fetchNextPage();
     }
-  }, [inView, fetchNextPage, hasNextPage, isFetchingNextPage]);
+  }, [inView, fetchNextPage, hasNextPage, isFetching]);
 
   return (
     <div className="container mx-auto px-4 py-8">
