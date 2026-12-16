@@ -46,7 +46,9 @@ export default function TodoList() {
 
   // 좋아요 (제공 코드)
   // TODO(수업 실습 #8): 서버 응답을 기다리지 않고 화면을 먼저 바꾸도록
-  // onMutate · onError · onSettled로 낙관적 업데이트를 적용합니다
+  // onMutate · onError · onSettled로 옵티미스틱 업데이트를 적용합니다
+  // - 이전 캐시가 없으면 바꾸지 않고, 실패하면 이전 값으로 되돌립니다
+  // - 동기화가 끝날 때까지 isPending이 유지되도록 invalidateQueries를 await합니다
   const toggleLikeMutation = useMutation({
     mutationFn: toggleTodoLike,
     onSuccess: () => {
@@ -85,6 +87,7 @@ export default function TodoList() {
               onToggle={toggleMutation.mutate}
               onDelete={deleteMutation.mutate}
               onLikeToggle={toggleLikeMutation.mutate}
+              isLikePending={toggleLikeMutation.isPending}
             />
           ))
         )}

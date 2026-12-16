@@ -8,7 +8,7 @@ export const fetchTodos = async ({ page = 1 } = {}) => {
   const response = await fetch(`${API_URL}?_page=${page}&_limit=${limit}`);
 
   if (!response.ok) {
-    throw new Error("서버에서 데이터를 가져오는데 실패했습니다.");
+    throw new Error("서버에서 데이터를 가져오는 데 실패했습니다.");
   }
 
   // 전체 데이터 개수는 응답 헤더 X-Total-Count에 들어 있습니다
@@ -27,7 +27,7 @@ export const fetchTodos = async ({ page = 1 } = {}) => {
 export const fetchAllTodos = async () => {
   const response = await fetch(API_URL);
   if (!response.ok) {
-    throw new Error("서버에서 데이터를 가져오는데 실패했습니다.");
+    throw new Error("서버에서 데이터를 가져오는 데 실패했습니다.");
   }
   return await response.json();
 };
@@ -39,7 +39,7 @@ export const fetchInfiniteTodos = async ({ pageParam = 1 }) => {
   const response = await fetch(`${API_URL}?_page=${pageParam}&_limit=${limit}`);
 
   if (!response.ok) {
-    throw new Error("서버에서 데이터를 가져오는데 실패했습니다.");
+    throw new Error("서버에서 데이터를 가져오는 데 실패했습니다.");
   }
 
   const totalCount = response.headers.get("X-Total-Count");
@@ -90,7 +90,7 @@ export const deleteTodo = async (id) => {
   });
 
   if (!response.ok) {
-    throw new Error("할 일을 삭제하는데 실패했습니다.");
+    throw new Error("할 일을 삭제하는 데 실패했습니다.");
   }
   return true;
 };
@@ -108,7 +108,7 @@ export const toggleTodoStatus = async ({ id, currentCompleted }) => {
   });
 
   if (!response.ok) {
-    throw new Error("할 일 상태를 변경하는데 실패했습니다.");
+    throw new Error("할 일 상태를 변경하는 데 실패했습니다.");
   }
   return await response.json();
 };
@@ -126,7 +126,7 @@ export const toggleTodoLike = async ({ id, currentLiked }) => {
   });
 
   if (!response.ok) {
-    throw new Error("좋아요 상태를 변경하는데 실패했습니다.");
+    throw new Error("좋아요 상태를 변경하는 데 실패했습니다.");
   }
   return await response.json();
 };

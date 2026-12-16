@@ -5,6 +5,7 @@ export default function TodoItem({
   onToggle = null,
   onDelete = null,
   onLikeToggle = null,
+  isLikePending = false,
 }) {
   return (
     <div className="flex items-center justify-between p-4 border-b">
@@ -31,9 +32,10 @@ export default function TodoItem({
             onClick={() =>
               onLikeToggle({ id: todo.id, currentLiked: todo.liked })
             }
+            disabled={isLikePending}
             className={`px-2 py-1 ${
               todo.liked ? "bg-red-500" : "bg-gray-300"
-            } text-white rounded cursor-pointer`}
+            } text-white rounded cursor-pointer disabled:cursor-not-allowed`}
           >
             {todo.liked ? "♥" : "♡"}
           </button>
