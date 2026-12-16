@@ -44,15 +44,39 @@ export default function TodoList() {
     },
   });
 
-  // 좋아요 (제공 코드)
-  // TODO(수업 실습 #8): 서버 응답을 기다리지 않고 화면을 먼저 바꾸도록
-  // onMutate · onError · onSettled로 옵티미스틱 업데이트를 적용합니다
-  // - 이전 캐시가 없으면 바꾸지 않고, 실패하면 이전 값으로 되돌립니다
-  // - 동기화가 끝날 때까지 isPending이 유지되도록 invalidateQueries를 await합니다
+  // 좋아요: 서버 응답을 기다리지 않고 화면을 먼저 바꿉니다 (옵티미스틱 업데이트)
   const toggleLikeMutation = useMutation({
     mutationFn: toggleTodoLike,
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["todos"] });
+    onMutate: async ({ id }) => {
+      const queryKey = ["todos", "page", currentPage];
+      // 진행 중인 refetch가 바꿔 둔 캐시를 덮어쓰지 않게 취소합니다
+      await queryClient.cancelQueries({ queryKey });
+      // 실패했을 때 되돌릴 값을 저장합니다
+      const previousTodos = queryClient.getQueryData(queryKey);
+      queryClient.setQueryData(queryKey, (old) => {
+        if (!old) return old;
+        return {
+          ...old,
+          todos: old.todos.map((todo) =>
+            todo.id === id ? { ...todo, liked: !todo.liked } : todo,
+          ),
+        };
+      });
+      return { previousTodos, queryKey };
+    },
+    onError: (err, variables, onMutateResult) => {
+      if (!onMutateResult?.previousTodos) return;
+      queryClient.setQueryData(
+        onMutateResult.queryKey,
+        onMutateResult.previousTodos,
+      );
+    },
+    onSettled: async (data, err, variables, onMutateResult) => {
+      if (!onMutateResult) return;
+      // 갱신이 끝날 때까지 기다려서 그동안 isPending을 true로 유지합니다
+      await queryClient.invalidateQueries({
+        queryKey: onMutateResult.queryKey,
+      });
     },
   });
 
