@@ -44,7 +44,7 @@ export const addTodo = async (title) => {
   });
 
   if (!response.ok) {
-    throw new Error("할 일을 추가하는데 실패했습니다.");
+    throw new Error("할 일을 추가하는 데 실패했습니다.");
   }
   return await response.json();
 };
