@@ -10,6 +10,26 @@ export const fetchTodos = async () => {
   return await response.json();
 };
 
+// TODO(수업 실습 #6): 위 fetchTodos를 지우고 아래 주석을 풀어 사용합니다.
+// 한 페이지에 5개씩 가져오고, 목록과 페이지 정보를 객체로 돌려줍니다.
+// export const fetchTodos = async ({ page = 1 } = {}) => {
+//   const limit = 5;
+//   const response = await fetch(`${API_URL}?_page=${page}&_limit=${limit}`);
+//
+//   if (!response.ok) {
+//     throw new Error("서버에서 데이터를 가져오는 데 실패했습니다.");
+//   }
+//
+//   // 전체 데이터 개수는 응답 헤더 X-Total-Count에 들어 있습니다
+//   const totalCount = Number(response.headers.get("X-Total-Count") || 0);
+//
+//   return {
+//     todos: await response.json(),
+//     totalPages: Math.ceil(totalCount / limit),
+//     currentPage: page,
+//   };
+// };
+
 // 할 일 전체 목록 조회 (완료 목록 · enabled 테스트 페이지에서 사용)
 export const fetchAllTodos = async () => {
   const response = await fetch(API_URL);
