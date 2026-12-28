@@ -24,6 +24,7 @@
 **제공되는 코드**
 
 - 실습 #4의 풀이 코드
+- enabled 테스트 페이지(`/enabled-test`)와 `TODO(미니 실습 · enabled)` 주석
 - API 함수 `addTodo` (할 일의 제목을 받아 `POST /todos` 요청)
 - `TodoForm`의 화면(JSX)
 
@@ -66,11 +67,26 @@
 
 </details>
 
-## 7. 풀이 코드
+## 7. 미니 실습 · enabled
+
+Dependent Query를 배운 뒤 같은 브랜치에서 이어서 진행합니다. 실습 시간은 약 4분입니다.
+
+- `/enabled-test`를 엽니다. `useQuery`에 `enabled: false`가 들어 있어서 `/todos` 요청이 없고 목록도 보이지 않습니다.
+- `src/app/enabled-test/page.jsx`에서 `false` 대신 `isEnabled` 상태를 넣습니다.
+- 버튼을 누를 때마다 `isEnabled`를 `true` 또는 `false`로 바꿉니다.
+
+| 확인 방법 | 예상 결과 |
+| --- | --- |
+| `/enabled-test`를 열고 Network 탭 보기 | 버튼을 누르기 전에는 `/todos` 요청이 없습니다. |
+| 버튼 누르기 | 요청이 전송되고 목록이 표시됩니다. |
+| 버튼을 한 번 더 눌러 비활성화하기 | 캐시에 남은 목록은 그대로 보이고, 다시 조회하지 않습니다. |
+
+## 8. 풀이 코드
 
 실습을 마친 뒤 `6-pagination` 브랜치에서 풀이 코드를 확인할 수 있습니다.
 
 ```shell
 git fetch origin
 git show "origin/6-pagination:src/app/_components/TodoForm.jsx"
+git show "origin/6-pagination:src/app/enabled-test/page.jsx"
 ```

@@ -16,7 +16,7 @@ export default function EnabledTestPage() {
   } = useQuery({
     queryKey: ["todos", "enabled-test"],
     queryFn: fetchTodos,
-    enabled: isEnabled, // 토글 상태에 따라 쿼리를 켜고 끕니다
+    enabled: false, // TODO(미니 실습 · enabled): false 대신 isEnabled 상태를 넣습니다
   });
 
   return (
@@ -31,7 +31,7 @@ export default function EnabledTestPage() {
           </div>
 
           <button
-            onClick={() => setIsEnabled(!isEnabled)}
+            // TODO(미니 실습 · enabled): 클릭하면 isEnabled를 반대로 바꿉니다
             className={`px-4 py-2 rounded text-white ${
               isEnabled
                 ? "bg-red-500 hover:bg-red-600"
@@ -57,9 +57,16 @@ export default function EnabledTestPage() {
       </div>
 
       <div className="border">
-        {!isEnabled && (
+        {!isEnabled && !todos && (
           <div className="p-4 text-center">
             데이터 로딩을 활성화하려면 위의 버튼을 클릭하세요.
+          </div>
+        )}
+
+        {!isEnabled && todos && (
+          <div className="p-4 text-center text-sm text-gray-500">
+            쿼리를 꺼도 캐시에 남은 데이터는 그대로 보입니다. 다시 조회하지
+            않을 뿐입니다.
           </div>
         )}
 
