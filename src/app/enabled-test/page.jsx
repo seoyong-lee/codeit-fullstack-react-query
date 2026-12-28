@@ -57,9 +57,16 @@ export default function EnabledTestPage() {
       </div>
 
       <div className="border">
-        {!isEnabled && (
+        {!isEnabled && !todos && (
           <div className="p-4 text-center">
             데이터 로딩을 활성화하려면 위의 버튼을 클릭하세요.
+          </div>
+        )}
+
+        {!isEnabled && todos && (
+          <div className="p-4 text-center text-sm text-gray-500">
+            쿼리를 꺼도 캐시에 남은 데이터는 그대로 보입니다. 다시 조회하지
+            않을 뿐입니다.
           </div>
         )}
 
