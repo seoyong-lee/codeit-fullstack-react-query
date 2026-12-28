@@ -20,8 +20,8 @@ npm run dev    # 다른 터미널에서 (http://localhost:3000)
 | `1-useEffect` | #1 useState · useEffect로 서버 상태 다루기 (시연) |
 | `2-useQuery` | #2 useQuery로 할 일 조회하기 |
 | `3-caching` | #3 캐시 상태와 재조회 관찰하기 (시연) |
-| `4-options` | #4 쿼리 옵션 활용하기 (select · enabled · 공통 오류 처리) |
-| `5-useMutation` | #5 useMutation으로 할 일 추가하기 |
+| `4-options` | #4 쿼리 옵션 활용하기 (select · 공통 오류 처리) |
+| `5-useMutation` | #5 useMutation으로 할 일 추가하기 · 미니 실습 enabled |
 | `6-pagination` | #6 페이지네이션 적용하기 |
 | `7-infinite` | #7 더 불러오기와 무한 스크롤 (시연) |
 | `8-optimistic` | #8 낙관적 업데이트로 좋아요 만들기 (시연) |
