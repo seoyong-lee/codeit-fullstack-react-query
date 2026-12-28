@@ -16,6 +16,7 @@ export default function TodoDetailPage() {
     queryKey: ["todos", id],
     queryFn: () => fetchTodo(id),
     gcTime: 10 * 60 * 1000,
+    // TODO(수업 실습 #4): meta로 이 쿼리에 이름("todos 상세")을 붙입니다
   });
 
   if (isPending) {

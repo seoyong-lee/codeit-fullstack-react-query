@@ -16,7 +16,7 @@ export default function EnabledTestPage() {
   } = useQuery({
     queryKey: ["todos", "enabled-test"],
     queryFn: fetchTodos,
-    enabled: false, // TODO(수업 실습 #4): false 대신 isEnabled 상태를 넣습니다
+    enabled: false, // TODO(미니 실습 · enabled): false 대신 isEnabled 상태를 넣습니다
   });
 
   return (
@@ -31,7 +31,7 @@ export default function EnabledTestPage() {
           </div>
 
           <button
-            // TODO(수업 실습 #4): 클릭하면 isEnabled를 반대로 바꿉니다
+            // TODO(미니 실습 · enabled): 클릭하면 isEnabled를 반대로 바꿉니다
             className={`px-4 py-2 rounded text-white ${
               isEnabled
                 ? "bg-red-500 hover:bg-red-600"
