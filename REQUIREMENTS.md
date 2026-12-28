@@ -9,7 +9,7 @@
 | 경로 | 구현 전 | 구현 후 |
 | --- | --- | --- |
 | `/completed` | 모든 할 일 표시 | 완료된 할 일만 표시 |
-| `/enabled-test` | 페이지를 열면 바로 조회 | 버튼을 눌러 활성화했을 때만 조회 |
+| `/enabled-test` | 버튼을 눌러도 조회하지 않음 (`enabled: false`) | 버튼을 눌러 활성화했을 때만 조회 |
 
 ## 2. 기능 요구사항
 
@@ -20,7 +20,7 @@
 
 ### enabled
 
-- `src/app/enabled-test/page.jsx`에서 `isEnabled` 상태를 `enabled` 옵션에 연결합니다.
+- `src/app/enabled-test/page.jsx`의 `useQuery`에는 `enabled: false`가 들어 있습니다. `false` 대신 `isEnabled` 상태를 넣습니다.
 - 버튼을 누를 때마다 `isEnabled`를 `true` 또는 `false`로 바꿉니다.
 
 ## 3. 구현 범위
@@ -43,8 +43,9 @@
 | `/completed` 열기 | 완료된 할 일만 표시됩니다. |
 | 홈 열기 | 할 일 10개가 모두 표시됩니다. |
 | 개발자 도구에서 `["todos"]` 쿼리 보기 | 캐시의 데이터는 10개 그대로입니다. |
-| `/enabled-test`를 새로고침하고 Network 탭 보기 | 버튼을 누르기 전에는 `/todos` 요청이 없습니다. |
+| `/enabled-test`를 열고 Network 탭 보기 | 버튼을 누르기 전에는 `/todos` 요청이 없습니다. |
 | `/enabled-test`에서 버튼 누르기 | 요청이 전송되고 목록이 표시됩니다. |
+| 버튼을 한 번 더 눌러 비활성화하기 | 캐시에 남은 목록은 그대로 보이고, 다시 조회하지 않습니다. |
 
 ## 5. 실습 완료 체크리스트
 
@@ -70,6 +71,7 @@
 
 - `src/providers/QueryProvider.jsx`의 `QueryCache`에 `onError`를 넣어 쿼리에서 오류가 나면 alert로 알려 주세요.
 - 상세 쿼리에 `meta`를 추가해 어떤 쿼리의 오류인지 alert에 함께 표시해 보세요. `/999`로 접속하면 확인할 수 있습니다.
+- 개발자 도구의 Trigger Error 버튼으로는 확인할 수 없습니다. 이 버튼은 쿼리 상태만 오류로 바꾸고 쿼리 함수를 실행하지 않아서 `onError`가 호출되지 않습니다.
 
 ## 8. 풀이 코드
 
